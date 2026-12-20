@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset = "UTF-8">
+    <title>Deadlines Tracker</title>
+    <style>
+        body { font-family: sans-serif; max-width: 300px; margin: 40px auto; }
+        h1 { color: navy; }
+        button { background: darkblue; color: white; padding: 6px 12px; border: none; }
+    </style>
+</head>
+<body>
+    <h1>Deadline Tracker</h1>
+    <p>Never forget a deadline again.</p>
+    <h2>My courses</h2>
+    <ul>
+        <li>MA103</li>
+        <li>HS191</li>
+        <li>BS192</li>
+        <li>ES101</li>
+        <li>ES112</li>
+        <li>ES115</li>
+    </ul>
+    <input type="text" id="nameBox" placeholder="Deadline name">
+    <button id="addBtn">Add</button>
+    <ul id = "list"></ul>
+    <script>
+    const button = document.getElementById("addBtn");
+    const box = document.getElementById("nameBox");
+    const list = document.getElementById("list");
+
+    button.addEventListener("click", function() {
+        const item = document.createElement("li");
+        item.textContent = box.value;
+        list.appendChild(item);
+        box.value = "";
+  });
+</script>
+</body>
+</html>
